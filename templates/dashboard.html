@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <title>Dashboard</title>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- CANDIDATE INFO -->
+    <div class="flex flex-wrap gap-4 mb-8 text-slate-400">
+        {% if email %}
+        <div class="flex items-center bg-slate-900 px-5 py-2.5 rounded-2xl border border-slate-800 shadow-sm">
+            <span class="mr-2 text-cyan-400">📧</span>
+            <span class="font-medium">{{ email }}</span>
+        </div>
+        {% endif %}
+        
+        {% if phone %}
+        <div class="flex items-center bg-slate-900 px-5 py-2.5 rounded-2xl border border-slate-800 shadow-sm">
+            <span class="mr-2 text-cyan-400">📞</span>
+            <span class="font-medium">{{ phone }}</span>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- TOP CARDS -->
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+
+        <!-- ATS SCORE -->
+
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+            <h2 class="text-2xl font-bold mb-4">
+                ATS Score
+            </h2>
+
+            <div class="text-5xl font-extrabold text-cyan-400">
+                {{ ats_score }}%
+            </div>
+        </div>
+
+        <!-- RESUME STRENGTH -->
+
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+            <h2 class="text-2xl font-bold mb-4">
+                Resume Strength
+            </h2>
+
+            <div class="text-4xl font-bold text-green-400">
+                {{ strength }}
+            </div>
+        </div>
+
+        <!-- MATCHED SKILLS -->
+
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+            <h2 class="text-2xl font-bold mb-4">
+                Matched Skills
+            </h2>
+
+            <div class="text-5xl font-bold text-green-400">
+                {{ matched|length }}
+            </div>
+        </div>
+
+        <!-- GRAMMAR -->
+
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+            <h2 class="text-2xl font-bold mb-4">
+                Grammar Errors
+            </h2>
+
+            <div class="text-5xl font-bold text-yellow-400">
+                {{ grammar.errors }}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SKILLS SECTION -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+        <!-- MATCHED -->
+
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+
+            <h2 class="text-2xl font-bold mb-6">
+                Matched Skills
+            </h2>
+
+            <div class="space-y-3">
+
+                {% for skill in matched %}
+
+                <div class="bg-green-500/20 text-green-400 px-4 py-3 rounded-xl">
+                    {{ skill }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- MISSING -->
+
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+
+            <h2 class="text-2xl font-bold mb-6">
+                Missing Skills
+            </h2>
+
+            <div class="space-y-3">
+
+                {% for skill in missing %}
+
+                <div class="bg-red-500/20 text-red-400 px-4 py-3 rounded-xl">
+                    {{ skill }}
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+
+    <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl mb-10">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Skill Match Analytics
+        </h2>
+
+        <div class="w-full max-w-md mx-auto">
+            <canvas id="skillsChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- SUGGESTIONS -->
+
+    <div class="bg-slate-900 rounded-3xl p-8 border border-slate-800 shadow-xl">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Resume Suggestions
+        </h2>
+
+        <div class="space-y-4">
+
+            {% for suggestion in suggestions %}
+
+            <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
+                {{ suggestion }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('skillsChart');
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: ['Matched', 'Missing'],
+
+        datasets: [{
+
+            data: [{{ matched|length if matched else 0 }}, {{ missing|length if missing else 0 }}],
+
+            backgroundColor: [
+                '#22c55e',
+                '#ef4444'
+            ]
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: true,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+                    color: 'white'
+                }
+            }
+        }
+    }
+})
+
+</script>
+
+</body>
+</html>

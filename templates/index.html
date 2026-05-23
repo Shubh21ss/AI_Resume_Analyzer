@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>AI Resume Analyzer</title>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="text-center mb-16">
+        <h1 class="text-6xl font-extrabold bg-gradient-to-r from-cyan-400 to-blue-500 text-transparent bg-clip-text">
+            AI Resume Analyzer
+        </h1>
+
+        <p class="text-slate-400 mt-6 text-xl max-w-2xl mx-auto">
+            Analyze resumes using ATS scoring, skill matching, grammar checking, and job description comparison.
+        </p>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-10 shadow-2xl max-w-4xl mx-auto">
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data" class="space-y-8">
+
+            <div>
+                <label class="block text-lg mb-3 font-semibold">Upload Resume</label>
+
+                <input type="file"
+                       name="resume"
+                       required
+                       class="w-full p-4 rounded-xl bg-slate-800 border border-slate-700">
+            </div>
+
+            <div>
+                <label class="block text-lg mb-3 font-semibold">Job Description</label>
+
+                <textarea
+                    name="job_description"
+                    rows="10"
+                    placeholder="Paste job description here"
+                    class="w-full p-4 rounded-xl bg-slate-800 border border-slate-700 resize-none"></textarea>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-cyan-500 hover:bg-cyan-400 transition-all duration-300 text-black font-bold py-4 rounded-xl text-lg">
+                Analyze Resume
+            </button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

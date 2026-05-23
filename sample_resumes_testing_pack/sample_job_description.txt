@@ -1,0 +1,14 @@
+
+Python Flask Developer
+
+Required Skills:
+- Python
+- Flask
+- SQL
+- Git
+- REST APIs
+- HTML/CSS
+- JavaScript
+
+Experience:
+- Web development experience preferred.
